@@ -269,14 +269,36 @@ footer a{color:var(--or);text-decoration:none}
 #totop.show{opacity:1;pointer-events:auto}
 #totop:hover{background:var(--or);transform:translateY(-2px)}
 </style>
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BFKTNWRY0R"></script>
+<!-- Google Analytics : chargé uniquement après accord du visiteur (bandeau cookies) -->
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
-gtag("js", new Date());
-gtag("config", "G-BFKTNWRY0R");
+var GA_ID = "G-BFKTNWRY0R";
+function zenyGetConsent(){try{return localStorage.getItem("zeny-cookies");}catch(e){return null;}}
+function zenySetConsent(v){try{localStorage.setItem("zeny-cookies", v);}catch(e){}}
+function zenyLoadGA(){
+  if (window.zenyGALoaded) return;
+  window.zenyGALoaded = true;
+  window["ga-disable-" + GA_ID] = false;
+  var s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+  document.head.appendChild(s);
+  gtag("js", new Date());
+  gtag("config", GA_ID, {anonymize_ip: true});
+}
+if (zenyGetConsent() === "accepte") zenyLoadGA();
 </script>
+<style>
+#cookie-banner{display:none;position:fixed;left:16px;right:16px;bottom:16px;z-index:99998;max-width:560px;margin:0 auto;background:var(--blanc);color:var(--terre);border-radius:10px;box-shadow:0 10px 40px rgba(0,0,0,.35);padding:22px 24px;font-size:.9rem;line-height:1.6}
+#cookie-banner.show{display:block}
+#cookie-banner p{margin:0 0 16px}
+#cookie-banner a{color:var(--vert);text-decoration:underline}
+#cookie-banner .cb-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#cookie-banner button{font:inherit;font-weight:600;padding:10px 20px;border-radius:6px;cursor:pointer;border:1px solid var(--vert)}
+#cb-refuse{background:transparent;color:var(--vert)}
+#cb-accept{background:var(--vert);color:#fff}
+</style>
 </head>
 
 <body>
@@ -663,7 +685,8 @@ gtag("config", "G-BFKTNWRY0R");
 
     <div style="margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.2);font-size:13px;opacity:0.8;">
       <a href="#" onclick="document.getElementById('modal-mentions').style.display='block';return false;" style="color:white;text-decoration:underline;margin-right:20px;">Mentions légales</a>
-      <a href="#" onclick="document.getElementById('modal-confidentialite').style.display='block';return false;" style="color:white;text-decoration:underline;">Politique de confidentialité</a>
+      <a href="#" onclick="document.getElementById('modal-confidentialite').style.display='block';return false;" style="color:white;text-decoration:underline;margin-right:20px;">Politique de confidentialité</a>
+      <a href="#" onclick="zenyShowBanner();return false;" style="color:white;text-decoration:underline;">Gérer les cookies</a>
     </div>
 </footer>
 
@@ -741,9 +764,12 @@ document.querySelectorAll('.card,.av,.pc,.vc').forEach(function(el){obs.observe(
     <button onclick="document.getElementById('modal-confidentialite').style.display='none'" style="position:absolute;top:16px;right:16px;background:none;border:none;font-size:24px;cursor:pointer;">✕</button>
     <h2 style="color:#2d5a27;margin-bottom:20px;">Politique de confidentialité</h2>
     <h3>Données collectées</h3>
-    <p>Ce site ne collecte aucune donnée personnelle. Aucun cookie de suivi ni outil d'analyse n'est utilisé.</p>
+    <p>Ce site n'a pas de compte utilisateur et ne vend aucune donnée. Il collecte uniquement les données décrites ci-dessous.</p>
+    <h3>Cookies et mesure d'audience</h3>
+    <p>Avec votre accord, nous utilisons Google Analytics (Google Ireland Ltd / Google LLC) pour mesurer la fréquentation du site : pages vues, durée de visite, type d'appareil, pays d'origine. Ces informations sont statistiques et servent uniquement à améliorer le site. Google Analytics dépose des cookies (_ga, _ga_*) conservés au maximum 13 mois, et les données peuvent être traitées aux États-Unis.</p>
+    <p>Aucun cookie de mesure n'est déposé tant que vous n'avez pas cliqué sur « Accepter » dans le bandeau. Si vous refusez, le site fonctionne normalement. Votre choix est enregistré dans votre navigateur et vous pouvez le modifier à tout moment avec le lien « Gérer les cookies » en bas de page.</p>
     <h3>Contact</h3>
-    <p>Si vous nous contactez par e-mail, vos coordonnées sont utilisées uniquement pour répondre à votre demande et ne sont jamais partagées avec des tiers.</p>
+    <p>Si vous nous contactez par e-mail, par WhatsApp ou via le formulaire de contact, vos coordonnées et votre message sont utilisés uniquement pour répondre à votre demande et ne sont jamais vendus ni cédés. Les messages du formulaire sont transmis par le service Formspree (États-Unis), qui nous les envoie par e-mail.</p>
     <h3>Hébergement</h3>
     <p>Le site est hébergé par GitHub Pages, un service de GitHub, Inc. (San Francisco, USA). GitHub peut collecter des données techniques (comme l'adresse IP des visiteurs, dans les journaux du serveur) conformément à sa propre politique de confidentialité.</p>
     <h3>Vos droits</h3>
@@ -790,6 +816,34 @@ document.addEventListener("DOMContentLoaded", function() {
     });
   }
 });
+</script>
+
+<!-- Bandeau cookies -->
+<div id="cookie-banner" role="dialog" aria-live="polite" aria-label="Cookies">
+  <p>Nous utilisons des cookies de mesure d'audience (Google Analytics) pour savoir comment le site est consulté et l'améliorer. Ils ne sont déposés qu'avec votre accord. <a href="#" onclick="document.getElementById('modal-confidentialite').style.display='block';return false;">En savoir plus</a></p>
+  <div class="cb-btns">
+    <button type="button" id="cb-refuse">Refuser</button>
+    <button type="button" id="cb-accept">Accepter</button>
+  </div>
+</div>
+<script>
+function zenyShowBanner(){document.getElementById("cookie-banner").classList.add("show");}
+function zenyHideBanner(){document.getElementById("cookie-banner").classList.remove("show");}
+document.getElementById("cb-accept").addEventListener("click",function(){zenySetConsent("accepte");zenyHideBanner();zenyLoadGA();});
+document.getElementById("cb-refuse").addEventListener("click",function(){
+  zenySetConsent("refuse");zenyHideBanner();
+  window["ga-disable-" + GA_ID] = true;
+  var d = location.hostname.replace(/^www\./,"");
+  document.cookie.split(";").forEach(function(c){
+    var n = c.split("=")[0].trim();
+    if (n.indexOf("_ga") === 0) {
+      ["", "; domain=" + d, "; domain=." + d].forEach(function(dom){
+        document.cookie = n + "=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + dom;
+      });
+    }
+  });
+});
+if (!zenyGetConsent()) zenyShowBanner();
 </script>
 </body>
 </html>
