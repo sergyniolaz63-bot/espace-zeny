@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://espace-zeny.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://espace-zeny.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://espace-zeny.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://espace-zeny.com/"/>
     <image:image><image:loc>https://espace-zeny.com/images/autel-arbre-sacre.jpg</image:loc></image:image>
     <image:image><image:loc>https://espace-zeny.com/images/jacques-zeny-fondateur.jpg</image:loc></image:image>
     <image:image><image:loc>https://espace-zeny.com/images/galerie/procession-banian.jpg</image:loc></image:image>
@@ -21,5 +24,12 @@
     <image:image><image:loc>https://espace-zeny.com/images/galerie/chants-arche.jpg</image:loc></image:image>
     <image:image><image:loc>https://espace-zeny.com/images/galerie/lemuriens.jpg</image:loc></image:image>
     <image:image><image:loc>https://espace-zeny.com/images/hero-arbre-sacre.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://espace-zeny.com/en/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://espace-zeny.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://espace-zeny.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://espace-zeny.com/"/>
   </url>
 </urlset>
