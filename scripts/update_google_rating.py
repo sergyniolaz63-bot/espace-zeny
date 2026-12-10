@@ -49,7 +49,8 @@ def stars(rating):
 def main():
     api_key = os.environ.get("GOOGLE_PLACES_API_KEY")
     if not api_key:
-        sys.exit("GOOGLE_PLACES_API_KEY manquant : ajoutez le secret dans GitHub.")
+        print("GOOGLE_PLACES_API_KEY absent : mise à jour automatique désactivée, rien à faire.")
+        return
     place = fetch_place(api_key)
     rating = place.get("rating")
     count = place.get("userRatingCount")
