@@ -15,6 +15,7 @@
 <link rel="canonical" href="https://espace-zeny.com/en/">
 <link rel="alternate" hreflang="fr" href="https://espace-zeny.com/">
 <link rel="alternate" hreflang="en" href="https://espace-zeny.com/en/">
+<link rel="alternate" hreflang="it" href="https://espace-zeny.com/it/">
 <link rel="alternate" hreflang="x-default" href="https://espace-zeny.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Sacred Tree of Mahatsinjo – Nosy Be, Madagascar">
@@ -24,6 +25,7 @@
 <meta property="og:image:alt" content="Procession beneath the roots of the sacred banyan of Mahatsinjo, Nosy Be">
 <meta property="og:locale" content="en_GB">
 <meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="it_IT">
 <meta property="og:site_name" content="Espace Zeny – Sacred Tree of Mahatsinjo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sacred Tree of Mahatsinjo – Nosy Be, Madagascar">
@@ -33,7 +35,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":["TouristAttraction","LocalBusiness"],"@id":"https://espace-zeny.com/#site","name":"Arbre Sacré de Mahatsinjo – Espace Zeny","alternateName":["Arbre Sacré de Nosy Be","Sacred Tree of Mahatsinjo","Sacred Tree Nosy Be","Banian sacré de Mahatsinjo","Albero Sacro di Nosy Be","Espace Zeny"],"description":"Banian (Ficus) planté en 1837, lieu sacré du peuple Sakalava à Mahatsinjo, Nosy Be, Madagascar. Visite guidée, musée culturel, sentier botanique et lémuriens.","url":"https://espace-zeny.com/","image":["https://espace-zeny.com/images/galerie/procession-banian.jpg","https://espace-zeny.com/images/hero-arbre-sacre.jpg","https://espace-zeny.com/images/galerie/entree-arche.jpg"],"logo":"https://espace-zeny.com/images/favicon.png","telephone":"+261341941945","email":"contact@espace-zeny.com","address":{"@type":"PostalAddress","streetAddress":"Fokontany d'Ampombilava, Mahatsinjo","addressLocality":"Hell-Ville","addressRegion":"Nosy Be","addressCountry":"MG"},"geo":{"@type":"GeoCoordinates","latitude":-13.4072,"longitude":48.2655},"openingHoursSpecification":{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"08:00","closes":"17:30"},"priceRange":"5000 MGA","isAccessibleForFree":false,"availableLanguage":["fr","mg","en","it"],"touristType":["Culture","Nature"],"founder":{"@type":"Person","name":"Jacques Zeny"},"sameAs":["https://www.tripadvisor.fr/Attraction_Review-g3923522-d25063480-Reviews-Arbre_Sacre_De_Mahatsinjo-Hell_Ville_Nosy_Be_Antsiranana_Province.html"]},
-{"@type":"WebSite","@id":"https://espace-zeny.com/#website","url":"https://espace-zeny.com/","name":"Espace Zeny – Arbre Sacré de Mahatsinjo","inLanguage":["fr","en"],"publisher":{"@id":"https://espace-zeny.com/#site"}},
+{"@type":"WebSite","@id":"https://espace-zeny.com/#website","url":"https://espace-zeny.com/","name":"Espace Zeny – Arbre Sacré de Mahatsinjo","inLanguage":["fr","en","it"],"publisher":{"@id":"https://espace-zeny.com/#site"}},
 {"@type":"WebPage","@id":"https://espace-zeny.com/en/#webpage","url":"https://espace-zeny.com/en/","name":"Sacred Tree of Mahatsinjo, Nosy Be, Madagascar","inLanguage":"en","isPartOf":{"@id":"https://espace-zeny.com/#website"},"about":{"@id":"https://espace-zeny.com/#site"},"description":"A banyan (Ficus) planted in 1837, a sacred site of the Sakalava people in Mahatsinjo, Nosy Be, Madagascar. Guided tours, cultural museum, botanical trail and lemurs."}
 ]}
 </script>
@@ -322,6 +324,7 @@ if (zenyGetConsent() === "accepte") zenyLoadGA();
     <li><a href="#localisation">Location</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="/" hreflang="fr" lang="fr" title="Version française">FR</a></li>
+    <li><a href="/it/" hreflang="it" lang="it" title="Versione italiana">IT</a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button></nav>
 
@@ -850,6 +853,39 @@ document.getElementById("cb-refuse").addEventListener("click",function(){
   });
 });
 if (!zenyGetConsent()) zenyShowBanner();
+</script>
+<!-- Language suggestion banner (no automatic redirect) -->
+<style>
+#lang-banner{display:none;position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:9990;width:calc(100% - 32px);max-width:520px;background:var(--nuit);color:var(--creme);border:1px solid rgba(200,151,58,.45);border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:12px 14px 12px 18px;font-size:.85rem;align-items:center;gap:12px}
+#lang-banner.show{display:flex}
+#lang-banner span{flex:1;line-height:1.4}
+#lang-banner a{background:var(--or);color:var(--nuit);text-decoration:none;font-weight:600;padding:9px 14px;border-radius:5px;white-space:nowrap;font-size:.8rem}
+#lang-banner button{background:none;border:none;color:var(--creme);font-size:1.2rem;cursor:pointer;width:36px;height:36px;line-height:1;opacity:.7}
+</style>
+<div id="lang-banner" role="region" aria-label="Language"><span id="lang-banner-text"></span><a id="lang-banner-link" href="/"></a><button type="button" id="lang-banner-close" aria-label="Close">&#x2715;</button></div>
+<script>
+(function(){
+  var ZENY_LANG = "en";
+  var versions = {
+    fr: {url: "/", text: "Cette page existe aussi en fran\u00e7ais.", btn: "Voir en fran\u00e7ais"},
+    en: {url: "/en/", text: "This page is also available in English.", btn: "View in English"},
+    it: {url: "/it/", text: "Questa pagina \u00e8 disponibile anche in italiano.", btn: "Vedi in italiano"}
+  };
+  try { if (localStorage.getItem("zeny-lang-dismissed")) return; } catch(e) {}
+  var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  var want = String(langs[0] || "").slice(0, 2).toLowerCase();
+  if (!versions[want] || want === ZENY_LANG) return;
+  var v = versions[want], b = document.getElementById("lang-banner");
+  document.getElementById("lang-banner-text").textContent = v.text;
+  var a = document.getElementById("lang-banner-link");
+  a.textContent = v.btn; a.href = v.url; a.hreflang = want; a.lang = want;
+  b.lang = want;
+  document.getElementById("lang-banner-close").addEventListener("click", function(){
+    b.classList.remove("show");
+    try { localStorage.setItem("zeny-lang-dismissed", "1"); } catch(e) {}
+  });
+  b.classList.add("show");
+})();
 </script>
 </body>
 </html>
