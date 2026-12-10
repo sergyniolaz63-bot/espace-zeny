@@ -1,0 +1,32 @@
+name: Mise à jour de la note Google
+
+on:
+  schedule:
+    - cron: "17 4 * * *"   # tous les jours vers 7h17 (heure de Madagascar)
+  workflow_dispatch:        # bouton « Run workflow » pour lancer à la main
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Récupérer la note Google et mettre à jour les pages
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: python scripts/update_google_rating.py
+      - name: Publier si la note a changé
+        run: |
+          if git diff --quiet; then
+            echo "Note inchangée, rien à publier."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Mise à jour automatique de la note Google"
+            git push
+          fi
