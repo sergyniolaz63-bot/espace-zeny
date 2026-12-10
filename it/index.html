@@ -60,6 +60,8 @@ nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(13,7,4,.96);back
 .nav-links{display:flex;gap:18px;list-style:none;align-items:center}
 .nav-links a{color:rgba(255,255,255,.72);font-size:0.62rem;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:color .3s;white-space:nowrap}
 .nav-links a:hover{color:var(--or-pale)}
+.nav-links a.lang-link{display:inline-flex;align-items:center;gap:6px}
+.nav-links .flag{width:21px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;-webkit-tap-highlight-color:transparent}
 .nav-toggle span{width:22px;height:2px;background:var(--or-pale);border-radius:2px;display:block;transition:.3s}
 @media(max-width:860px){
@@ -323,8 +325,8 @@ if (zenyGetConsent() === "accepte") zenyLoadGA();
     <li><a href="#laisser-avis">La tua recensione</a></li>
     <li><a href="#localisation">Dove siamo</a></li>
     <li><a href="#contact">Contatti</a></li>
-    <li><a href="/en/" hreflang="en" lang="en" title="English version">EN</a></li>
-    <li><a href="/" hreflang="fr" lang="fr" title="Version française">FR</a></li>
+    <li><a class="lang-link" href="/en/" hreflang="en" lang="en" title="English version"><svg class="flag" viewBox="0 0 60 30" preserveAspectRatio="none" aria-hidden="true"><clipPath id="flag-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#flag-uk-t)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg><span>EN</span></a></li>
+    <li><a class="lang-link" href="/" hreflang="fr" lang="fr" title="Version française"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg><span>FR</span></a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button></nav>
 

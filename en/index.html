@@ -60,6 +60,8 @@ nav{position:fixed;top:0;width:100%;z-index:999;background:rgba(13,7,4,.96);back
 .nav-links{display:flex;gap:18px;list-style:none;align-items:center}
 .nav-links a{color:rgba(255,255,255,.72);font-size:0.62rem;letter-spacing:1.5px;text-decoration:none;text-transform:uppercase;transition:color .3s;white-space:nowrap}
 .nav-links a:hover{color:var(--or-pale)}
+.nav-links a.lang-link{display:inline-flex;align-items:center;gap:6px}
+.nav-links .flag{width:21px;height:14px;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.25)}
 .nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px;-webkit-tap-highlight-color:transparent}
 .nav-toggle span{width:22px;height:2px;background:var(--or-pale);border-radius:2px;display:block;transition:.3s}
 @media(max-width:860px){
@@ -323,8 +325,8 @@ if (zenyGetConsent() === "accepte") zenyLoadGA();
     <li><a href="#laisser-avis">Your review</a></li>
     <li><a href="#localisation">Location</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="/" hreflang="fr" lang="fr" title="Version française">FR</a></li>
-    <li><a href="/it/" hreflang="it" lang="it" title="Versione italiana">IT</a></li>
+    <li><a class="lang-link" href="/" hreflang="fr" lang="fr" title="Version française"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce1126"/></svg><span>FR</span></a></li>
+    <li><a class="lang-link" href="/it/" hreflang="it" lang="it" title="Versione italiana"><svg class="flag" viewBox="0 0 3 2" preserveAspectRatio="none" aria-hidden="true"><rect width="1" height="2" fill="#009246"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ce2b37"/></svg><span>IT</span></a></li>
   </ul>
   <button class="nav-toggle" onclick="toggleNav()" aria-label="Menu"><span></span><span></span><span></span></button></nav>
 
